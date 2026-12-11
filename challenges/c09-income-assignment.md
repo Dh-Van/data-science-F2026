@@ -567,16 +567,26 @@ df_data %>%
     fifth to about 3015 in the largest. The correlation between log
     population and log SE is -0.47.
   - That’s what you’d expect from the sqrt(n) in the standard error
-    formula. A bigger county means the Census has more households to
-    sample, and more responses means a tighter estimate of the median.
+    formula, but only under an assumption I should state: that the ACS
+    samples roughly a fixed fraction of households in each county, so a
+    county with more people contributes more surveyed households. A
+    larger population does not by itself guarantee a larger sample. If
+    the Census instead surveyed a fixed number of households per county
+    regardless of size, population and SE would not be related this way.
+  - The dataset does not include the number of households actually
+    surveyed, so I cannot check that assumption here. I would need the
+    ACS sample sizes per county to confirm it.
   - The cloud has a wide vertical spread at every population, so
     population isn’t the only thing driving SE. How spread out incomes
     are inside a county matters too.
 - What does this *overall* trend tell you about the relative ease of
   studying small vs large counties?
-  - Small counties are harder. The same survey gives you a much blurrier
-    answer there, so differences that would be clear in a big county are
-    invisible in a small one.
+  - Small counties are harder. Their estimates have larger standard
+    errors, so their confidence intervals are wider. A difference in
+    median income between two family sizes that would fall outside the
+    intervals in a large county will often fall inside them in a small
+    one, which means it cannot be distinguished from no difference at
+    all.
   - Normalizing makes it worse. Median CV goes from about 0.15 in the
     smallest fifth to about 0.038 in the largest, so the error in the
     smallest counties is roughly 15% of the income estimate itself.

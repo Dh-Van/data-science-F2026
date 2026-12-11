@@ -141,7 +141,7 @@ df_stang_alloy
 **Observations**:
 
 - Is there "one true value" for the material properties of Aluminum?
-  - Doesn't look like it. If there was, every row would have the same E and nu and they clearly don't. E goes from about 9900 to 10700 and nu goes from about 0.31 to 0.33. Looking at the thickness table the 0.081 plates have a mean E of about 10000 and the other three are all around 10400 to 10600, so it's not even like the variation is random noise around one number, it moves with thickness. Probably there is some true value for a perfect chunk of aluminum but every real plate is a little different depending on how it was made.
+  - Doesn't look like it. If there was, every row would have the same E and nu and they clearly don't. E goes from about 9900 to 10700 and nu goes from about 0.31 to 0.33. The thickness table shows the 0.081 plates at a mean E of about 10000 and the other three between 10400 and 10600. I can't conclude from those means alone that thickness matters, because each group has only 6 to 8 measurements and group means differ from each other even when the underlying groups are identical. That is sampling variability. What makes me take the 0.081 difference seriously is in q3: the individual measurements in that group don't overlap the other groups at all, not just the means. Probably there is some true value for a perfect piece of aluminum, but every real plate differs a little depending on how it was made.
 - How many aluminum alloys are in this dataset? How do you know?
   - Just one, al_24st. When I group by alloy I only get one row back with all 26 measurements in it.
 - What angles were tested?

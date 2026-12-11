@@ -444,6 +444,18 @@ df_last |>
   ggplot(aes(population, cases_per100k)) +
   geom_point(alpha = 0.2) +
   geom_hline(yintercept = mean_cases, linetype = "dashed") +
+  geom_point(
+    data = . %>% filter(county == "Loving", state == "Texas"),
+    color = "red",
+    size = 3
+  ) +
+  geom_text(
+    data = . %>% filter(county == "Loving", state == "Texas"),
+    mapping = aes(label = "Loving County, TX"),
+    color = "red",
+    hjust = -0.15,
+    size = 3.5
+  ) +
   scale_x_log10() +
   scale_y_log10() +
   labs(

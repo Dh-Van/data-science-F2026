@@ -136,11 +136,11 @@ gapminder |>
 
 **Observations**:
 
-- Europe and Oceania are the richest in 1952. Oceania only has 2 dots on the whole plot so I don't really trust its box.
-- Africa is the poorest. Median around 1000 and most of it is under 2000.
-- Asia is the most spread out. It has stuff down near 300 and it also has the one giant outlier at the top.
-- Every continent has its outliers on the high side, not the low side. So in each one there are a few countries way richer than normal, but nobody way poorer than normal.
-- Africa and Asia overlap a lot. If you told me a country was at 1000 in 1952 I couldn't guess which of those two it was in.
+- Europe and Oceania have the highest median GDP per capita in 1952. Oceania only has 2 countries in the dataset, so I don't put much weight on its box.
+- Africa has the lowest median GDP per capita, around 1000, with most countries under 2000.
+- Asia has the widest range. Its lowest country sits near 300 and it also contains the single highest value in the dataset, Kuwait at about 108000.
+- In every continent the outliers fall above the box rather than below it. So each continent has a few countries with GDP per capita far above its own median, but none far below.
+- Africa and Asia overlap substantially. A country at 1000 in 1952 could belong to either continent.
 
 **Difficulties & Approaches**:
 
@@ -218,11 +218,11 @@ gapminder |>
 
 **Observations**:
 
-- Every box moves up. So everyone got richer, it's not one continent pulling ahead.
+- Every box moves up, so GDP per capita rose across all five continents rather than in one alone.
 - Africa moved up the least. In 1952 its box overlapped Asia's a bit. In 2007 there's clear space between the top of Africa's box and the bottom of the Americas' box, they don't overlap at all anymore. And since this is a log axis, that space means a multiplier, not a fixed number of dollars, so the gap is bigger than it looks.
 - Asia's box got taller, not shorter. I thought it would shrink once Kuwait came down but it didn't. In 2007 Asia's middle half covers more ground than any other continent. So Asia is spreading apart, not converging.
-- Kuwait drops a lot. In 1952 it's alone way at the top and by 2007 it's down near where Switzerland and the US are. It's not even flagged as an Asian outlier anymore, the dot sits inside the whisker. I don't think it actually got poorer, I think the population thing from q3 is doing it. Checking that in q5.
-- Most of the 1952 outliers are still high in 2007, so being rich then was a decent predictor of being rich later. The US and Canada are still flagged in the Americas.
+- Kuwait's GDP per capita falls sharply. In 1952 it sits alone at the top and by 2007 it is near Switzerland and the US. It is no longer flagged as an Asian outlier, since its point sits inside the whisker. The denominator is the likely cause rather than a drop in output, which I check in q5.
+- Most of the 1952 outliers still have high GDP per capita in 2007, so a high value in 1952 was a reasonable predictor of a high value later. The US and Canada are still flagged in the Americas.
 - But not all of them held. Switzerland is inside Europe's box now, which would make sense if the rest of Europe caught up. Venezuela dropped the most, it's not even near the top of the Americas anymore.
 - Gabon and South Africa are still flagged in Africa. Angola isn't.
 
@@ -252,9 +252,9 @@ gapminder |>
 ```
 
 - Richer countries live longer in both years. I used a log x axis because without it everything piles up on the left again like in q2.
-- Even on the log axis it's not a clean line. Down at the low end a small jump in money goes with a big jump in years, and up at the rich end the points go almost flat. Past maybe 10000 it doesn't look like more money buys you much.
+- Even on the log axis it is not a clean line. At low GDP per capita a small increase goes with a large increase in life expectancy, and above about 10000 the points flatten out, so further increases go with little additional life expectancy.
 - 1952 is a lot messier than 2007. In 1952 I can find countries at around the same GDP that are 20 years apart on life expectancy. By 2007 the points sit much closer to one trend.
-- Everything shifts up and to the right between the panels, so countries got richer and lived longer.
+- The whole cloud shifts up and to the right between the panels, so both GDP per capita and life expectancy rose.
 - In 1952 Africa and Asia are mixed together in the bottom left. By 2007 most of the Asia points have moved up with everyone else and Africa hasn't.
 - The thing I didn't expect is the red points in 2007 sitting around 40 to 50 years while other countries at that same GDP are up at 70. Those don't follow the pattern everyone else does. I want to look at that next.
 

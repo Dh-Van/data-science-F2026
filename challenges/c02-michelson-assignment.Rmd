@@ -209,7 +209,8 @@ less than the true error?:
   light from the true value of the speed of light, we get about -150.
   This means that Michelson estimated a speed of light that was about
   150 km/s greater than the true speed of light. His error estimate was
-  around 3x smaller than real.
+  about 3 times smaller than his actual error. His stated uncertainty
+  was 51 km/s and his actual error was about 150 km/s.
 
 The following plot shows all of Michelson's data as a [control
 chart](https://en.wikipedia.org/wiki/Control_chart); this sort of plot
@@ -287,17 +288,18 @@ df_q2 %>%
   - Both panels are centered on the dotted line. That's kind of a given
     since the simulated data was made using the mean and sd of the real
     data, so it has to land in the same place.
-  - The spread looks about the same. Roughly half the points are inside
-    the dashed band in both, and both have a few points way out at 150+
-    km/s from the line.
-  - Neither one drifts up or down over the month, so Michelson wasn't
-    slowly getting more or less wrong as he went.
+  - The range is about the same. Roughly half the points are inside the
+    dashed band in both, and both reach about 150 km/s from the line at
+    the extremes.
+  - Neither one trends with date. A line fit through either panel would
+    be close to flat, so Michelson's measurements were not drifting
+    further from the true value as the month went on.
 - Differences
   - The real points line up in horizontal rows. It looks like the real
     measurements were rounded (to the nearest 10 km/s or so) so a lot of
     them land on the exact same value. The simulated dots are all at
     slightly different heights because rnorm doesn't round.
-  - The real data is clumpy by day. Points from the same day sit close
+  - The real data is correlated within days. Points from the same day sit close
     to each other, so the grey line jumps around more in the real panel.
     There are days where every real point is above the dotted line and
     days where every point is below it. That doesn't really happen in
@@ -376,11 +378,14 @@ df_q2 |>
 - In all the plots, dotted line = true speed of light, dashed line =
   Michelson's estimate.
 - Velocity vs temp
-  - There's a weak upward trend. The points on the cold end (60s F) sit
-    a little lower and the points on the hot end (85-90 F) sit a little
-    higher. So hotter days gave faster and more wrong readings. But the
-    scatter at any one temp is huge (well over 100 km/s at some temps)
-    so I wouldn't lean on this too hard.
+  - I would not claim a trend from this plot. The points on the cold end
+    (60s F) sit slightly lower and the hot end (85-90 F) slightly
+    higher, but the vertical scatter at any single temperature is well
+    over 100 km/s, which is larger than the apparent shift across the
+    whole temperature range. The cloud looks like noise to me.
+  - Grouping into temperature bands does give a higher average at the
+    hot end, but with this much scatter and only 100 measurements I
+    cannot tell that apart from chance by eye.
   - This is kind of interesting because the +92 km/s air correction was
     based on the mean temp. If the correction actually depends on temp
     (hotter air is thinner so it should slow light down less) then using

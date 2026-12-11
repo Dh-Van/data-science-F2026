@@ -336,6 +336,19 @@ df_data %>%
 
 ``` r
 df_data %>%
+  filter(!is.na(arrest_made), !is.na(subject_sex)) %>%
+  group_by(subject_sex) %>%
+  summarize(n = n(), arrest_rate = mean(arrest_made))
+```
+
+    ## # A tibble: 2 × 3
+    ##   subject_sex       n arrest_rate
+    ##   <fct>         <int>       <dbl>
+    ## 1 male        2361589      0.0321
+    ## 2 female      1038114      0.0154
+
+``` r
+df_data %>%
   filter(!is.na(arrest_made), !is.na(subject_race)) %>%
   group_by(subject_race) %>%
   summarize(n = n(), arrest_rate = mean(arrest_made))

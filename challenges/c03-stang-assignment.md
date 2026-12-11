@@ -53,14 +53,14 @@ define how you will be graded, both on an individual and team basis.
 
 <!-- ------------------------- -->
 
-| Category    | Needs Improvement                                                                                                | Satisfactory                                                                                                               |
-|-------------|------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------|
-| Effort      | Some task **q**’s left unattempted                                                                               | All task **q**’s attempted                                                                                                 |
-| Observed    | Did not document observations, or observations incorrect                                                         | Documented correct observations based on analysis                                                                          |
-| Supported   | Some observations not clearly supported by analysis                                                              | All observations clearly supported by analysis (table, graph, etc.)                                                        |
-| Assessed    | Observations include claims not supported by the data, or reflect a level of certainty not warranted by the data | Observations are appropriately qualified by the quality & relevance of the data and (in)conclusiveness of the support      |
-| Specified   | Uses the phrase “more data are necessary” without clarification                                                  | Any statement that “more data are necessary” specifies which *specific* data are needed to answer what *specific* question |
-| Code Styled | Violations of the [style guide](https://style.tidyverse.org/) hinder readability                                 | Code sufficiently close to the [style guide](https://style.tidyverse.org/)                                                 |
+| Category | Needs Improvement | Satisfactory |
+|----|----|----|
+| Effort | Some task **q**’s left unattempted | All task **q**’s attempted |
+| Observed | Did not document observations, or observations incorrect | Documented correct observations based on analysis |
+| Supported | Some observations not clearly supported by analysis | All observations clearly supported by analysis (table, graph, etc.) |
+| Assessed | Observations include claims not supported by the data, or reflect a level of certainty not warranted by the data | Observations are appropriately qualified by the quality & relevance of the data and (in)conclusiveness of the support |
+| Specified | Uses the phrase “more data are necessary” without clarification | Any statement that “more data are necessary” specifies which *specific* data are needed to answer what *specific* question |
+| Code Styled | Violations of the [style guide](https://style.tidyverse.org/) hinder readability | Code sufficiently close to the [style guide](https://style.tidyverse.org/) |
 
 ## Submission
 
@@ -75,16 +75,16 @@ all files uploaded to GitHub.**
 library(tidyverse)
 ```
 
-    ## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
-    ## v dplyr     1.1.4     v readr     2.1.5
-    ## v forcats   1.0.0     v stringr   1.5.1
-    ## v ggplot2   3.4.4     v tibble    3.2.1
-    ## v lubridate 1.9.3     v tidyr     1.3.1
-    ## v purrr     1.0.2     
-    ## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
-    ## x dplyr::filter() masks stats::filter()
-    ## x dplyr::lag()    masks stats::lag()
-    ## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+    ## ── Attaching core tidyverse packages ──────────────────────── tidyverse 2.0.0 ──
+    ## ✔ dplyr     1.2.1     ✔ readr     2.2.0
+    ## ✔ forcats   1.0.1     ✔ stringr   1.6.0
+    ## ✔ ggplot2   4.0.3     ✔ tibble    3.3.1
+    ## ✔ lubridate 1.9.5     ✔ tidyr     1.3.2
+    ## ✔ purrr     1.2.2     
+    ## ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+    ## ✖ dplyr::filter() masks stats::filter()
+    ## ✖ dplyr::lag()    masks stats::lag()
+    ## ℹ Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
 
 *Background*: In 1946, scientists at the Bureau of Standards tested a
 number of Aluminum plates to determine their
@@ -115,19 +115,19 @@ df_stang <- read_csv(filename)
 ```
 
     ## Rows: 9 Columns: 8
-    ## -- Column specification --------------------------------------------------------
+    ## ── Column specification ────────────────────────────────────────────────────────
     ## Delimiter: ","
     ## chr (1): alloy
     ## dbl (7): thick, E_00, nu_00, E_45, nu_45, E_90, nu_90
     ## 
-    ## i Use `spec()` to retrieve the full column specification for this data.
-    ## i Specify the column types or set `show_col_types = FALSE` to quiet this message.
+    ## ℹ Use `spec()` to retrieve the full column specification for this data.
+    ## ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.
 
 ``` r
 df_stang
 ```
 
-    ## # A tibble: 9 x 8
+    ## # A tibble: 9 × 8
     ##   thick  E_00 nu_00  E_45  nu_45  E_90 nu_90 alloy  
     ##   <dbl> <dbl> <dbl> <dbl>  <dbl> <dbl> <dbl> <chr>  
     ## 1 0.022 10600 0.321 10700  0.329 10500 0.31  al_24st
@@ -165,7 +165,7 @@ df_stang_long <-
 df_stang_long
 ```
 
-    ## # A tibble: 26 x 5
+    ## # A tibble: 26 × 5
     ##    thick alloy   angle     E    nu
     ##    <dbl> <chr>   <int> <dbl> <dbl>
     ##  1 0.022 al_24st     0 10600 0.321
@@ -178,7 +178,7 @@ df_stang_long
     ##  8 0.032 al_24st    45 10400 0.318
     ##  9 0.032 al_24st    90 10300 0.322
     ## 10 0.032 al_24st     0 10300 0.319
-    ## # i 16 more rows
+    ## # ℹ 16 more rows
 
 Use the following tests to check your work.
 
@@ -231,7 +231,7 @@ print("Very good!")
 df_stang_long 
 ```
 
-    ## # A tibble: 26 x 5
+    ## # A tibble: 26 × 5
     ##    thick alloy   angle     E    nu
     ##    <dbl> <chr>   <int> <dbl> <dbl>
     ##  1 0.022 al_24st     0 10600 0.321
@@ -244,7 +244,7 @@ df_stang_long
     ##  8 0.032 al_24st    45 10400 0.318
     ##  9 0.032 al_24st    90 10300 0.322
     ## 10 0.032 al_24st     0 10300 0.319
-    ## # i 16 more rows
+    ## # ℹ 16 more rows
 
 ``` r
 df_stang_thicknesses <-
@@ -265,7 +265,7 @@ df_stang_alloy <-
 df_stang_thicknesses
 ```
 
-    ## # A tibble: 4 x 4
+    ## # A tibble: 4 × 4
     ##   thick     n E_mean nu_mean
     ##   <dbl> <int>  <dbl>   <dbl>
     ## 1 0.022     6 10600    0.323
@@ -277,7 +277,7 @@ df_stang_thicknesses
 df_stang_angles
 ```
 
-    ## # A tibble: 3 x 4
+    ## # A tibble: 3 × 4
     ##   angle     n E_mean nu_mean
     ##   <int> <int>  <dbl>   <dbl>
     ## 1     0     9 10356.   0.320
@@ -288,7 +288,7 @@ df_stang_angles
 df_stang_alloy
 ```
 
-    ## # A tibble: 1 x 4
+    ## # A tibble: 1 × 4
     ##   alloy       n E_mean nu_mean
     ##   <chr>   <int>  <dbl>   <dbl>
     ## 1 al_24st    26 10335.   0.321
@@ -298,12 +298,17 @@ df_stang_alloy
 - Is there “one true value” for the material properties of Aluminum?
   - Doesn’t look like it. If there was, every row would have the same E
     and nu and they clearly don’t. E goes from about 9900 to 10700 and
-    nu goes from about 0.31 to 0.33. Looking at the thickness table the
-    0.081 plates have a mean E of about 10000 and the other three are
-    all around 10400 to 10600, so it’s not even like the variation is
-    random noise around one number, it moves with thickness. Probably
-    there is some true value for a perfect chunk of aluminum but every
-    real plate is a little different depending on how it was made.
+    nu goes from about 0.31 to 0.33. The thickness table shows the 0.081
+    plates at a mean E of about 10000 and the other three between 10400
+    and 10600. I can’t conclude from those means alone that thickness
+    matters, because each group has only 6 to 8 measurements and group
+    means differ from each other even when the underlying groups are
+    identical. That is sampling variability. What makes me take the
+    0.081 difference seriously is in q3: the individual measurements in
+    that group don’t overlap the other groups at all, not just the
+    means. Probably there is some true value for a perfect piece of
+    aluminum, but every real plate differs a little depending on how it
+    was made.
 - How many aluminum alloys are in this dataset? How do you know?
   - Just one, al_24st. When I group by alloy I only get one row back
     with all 26 measurements in it.

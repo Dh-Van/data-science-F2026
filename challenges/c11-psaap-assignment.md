@@ -205,6 +205,19 @@ df_psaap %>%
     ##    <int>  <int>       <int>
     ## 1    140     35           4
 
+``` r
+## Count missing values in every column
+df_psaap %>%
+  summarize(across(everything(), ~ sum(is.na(.)))) %>%
+  pivot_longer(everything(), names_to = "column", values_to = "n_missing") %>%
+  summarize(total_missing = sum(n_missing))
+```
+
+    ## # A tibble: 1 × 1
+    ##   total_missing
+    ##           <int>
+    ## 1             0
+
 **Observations**:
 
 - 140 rows and 22 columns. That is 35 simulations times 4 locations, so
@@ -214,7 +227,8 @@ df_psaap %>%
 - The Inputs stay constant within a simulation and change between
   simulations. The Outputs avg_q, avg_T, rms_T and T_norm change along x
   within a run.
-- No missing values.
+- No missing values. Summing is.na() across every column and totalling
+  gives 0.
 
 The important variables in this dataset are:
 
@@ -722,6 +736,26 @@ df_design %>%
     ##   <dbl> <dbl> <dbl> <dbl>  <dbl>  <dbl>  <dbl>
     ## 1     1   0.2  0.04     1   1.88   1.69   2.07
 
+``` r
+## Does the design point fall inside the training ranges?
+df_train %>%
+  summarize(across(c(x, L, W, U_0), list(min = min, max = max)))
+```
+
+    ## # A tibble: 1 × 8
+    ##   x_min x_max L_min L_max  W_min  W_max U_0_min U_0_max
+    ##   <dbl> <dbl> <dbl> <dbl>  <dbl>  <dbl>   <dbl>   <dbl>
+    ## 1  0.25     1 0.131 0.201 0.0320 0.0488    1.67    2.58
+
+``` r
+df_design
+```
+
+    ## # A tibble: 1 × 4
+    ##       x     L     W   U_0
+    ##   <dbl> <dbl> <dbl> <dbl>
+    ## 1     1   0.2  0.04     1
+
 **Recommendation**:
 
 - How much do you trust your model? Why?
@@ -731,8 +765,16 @@ df_design %>%
   - It is deliberately worse than the q4 model, which got 0.79. I left
     the other inputs out because the team is not fixing them, so their
     variation belongs in the error term.
-  - The design point sits inside the range of the training data on all
-    four variables, so this is interpolation rather than extrapolation.
+  - The design point does not sit inside the training data on all four
+    variables. x, L and W fall inside their training ranges, but U_0 =
+    1.0 is below the training minimum of 1.67, so the model is
+    extrapolating on that variable.
+  - That weakens my confidence. A linear model has no information about
+    what happens outside the range it was fit on, and the prediction at
+    U_0 = 1.0 assumes the straight-line relationship continues past
+    where it was observed. I would tell the design team this before they
+    rely on the number, and recommend running simulations at lower bulk
+    velocities to cover their intended operating point.
 - What kind of interval—confidence or prediction—would you use for this
   task, and why?
   - Prediction interval. They are building one prototype and need a

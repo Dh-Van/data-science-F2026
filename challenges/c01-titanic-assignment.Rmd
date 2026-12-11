@@ -87,25 +87,26 @@ df_titanic %>% summarize(total = sum(n))
 
 ```{r q3-task}
 ## TASK: Visualize counts against `Class` and `Sex`
-df_titanic |> 
-  filter(Survived == "Yes") |> 
-  ggplot() + geom_point(mapping = aes(
-    x = Class,
-    y = n,
-    colour = Sex
-  ),
-  size = 3
-  )
+df_titanic |>
+  filter(Survived == "Yes") |>
+  ggplot(
+    mapping = aes(
+      x = Class,
+      y = n,
+      fill = Sex
+    )
+  ) +
+  geom_col(position = "dodge") +
+  facet_wrap(~ Age)
 ```
 
 **Observations**:
 
-- This is a plot of the number of people that survived, seperated by Class and Sex.
-- This plot is a little confusing because each Class label has 4 dots, signifying Female Children, Male Children, Female Adult, and Male Adults. Because we haven't plotted Children vs. Adults, it is impossible to tell the difference in this graph
-- According to this graph, the Male Crew Members were the population that had the most number of people that survived, followed by first class female passengers.
-- We also have no clue if all passengers of a certain type died, or there were never any in the first place. For example, just from this plot we can't tell if there were 0 female crew members or none survived
-- Generally it seems like more feame members survived compared to male members, when you don't count the crew
-- I think once we add adult vs. children and some sort of population propotion we will gain a lot more information
+- This is a plot of the number of people who survived, separated by Class and Sex, with Adults and Children in separate panels.
+- Male Crew had the most survivors of any group, followed by first class female adults.
+- Bars of zero height make the empty groups visible. There were no children in the Crew at all, of either sex.
+- Among adults, more women survived than men in first and second class. Among Crew the counts go the other way, but the Crew was mostly male to begin with.
+- Counts alone cannot tell me whether a group did well, because a large group can produce many survivors just by being large. I need proportions for that.
 
 # Deeper Look
 
@@ -132,15 +133,16 @@ df_prop
 ### **q4** Replicate your visual from q3, but display `Prop` in place of `n`. Document your observations, and note any new/different observations you make in comparison with q3. Is there anything *fishy* in your plot?
 
 ```{r q4-task}
-df_prop |> 
-  filter(Survived == "Yes") |> 
-  ggplot() + geom_point(mapping = aes(
-    x = Class,
-    y = Prop,
-    colour = Sex
-  ),
-  size = 3
-  )
+df_prop |>
+  filter(Survived == "Yes") |>
+  ggplot(
+    mapping = aes(
+      x = Class,
+      y = Prop,
+      fill = Sex
+    )
+  ) +
+  geom_col(position = "dodge")
 ```
 
 **Observations**:
@@ -152,25 +154,26 @@ df_prop |>
   - There is also a correlation in class, where women and children of a higher class (1st) had a higher saved proportion compared to women and children of the 3rd class. The crew has numbers comprable to the second class on this ship, which I think socially makes sense since there are people on the crew that are on the same, if not outrank people that had second class tickets at the time
   - This correlation seems to break down in men, which I hypothesize is just because it was a free for all after all the women and children had left, and so it was pretty random on who would get saved or not.
 - Is there anything *fishy* going on in your plot?
-  - Yes, and the R error message also mentions this, geom_point is not able to plot points that are NaN. Graphically the problem is that we don't have 4 dots per class.
-  - These NaN numbers happen because the total population of a certain class is 0, so we are trying to do 0/0 which is indeterminate, and so it returns NaN.
-  - I hypothesize that there were no: First class male children, second class male children, and no children (male / female) on the crew.
+  - Yes. Some Class and Sex combinations have no bar at all, and R warns that rows with non-finite values were removed.
+  - Those are NaN values. The total population for that group is 0, so Prop is 0/0, which is indeterminate.
+  - A missing bar is ambiguous on its own. It could mean nobody in that group survived, or that nobody was in the group to begin with. Faceting by Age in q5 shows it is the second case.
 
 ### **q5** Create a plot showing the group-proportion of occupants who *did* survive, along with aesthetics for `Class`, `Sex`, *and* `Age`. Document your observations below.
 
 *Hint*: Don't forget that you can use `facet_grid` to help consider additional variables!
 
 ```{r q5-task}
-df_prop |> 
-  filter(Survived == "Yes") |> 
-  ggplot() + geom_point(mapping = aes(
-    x = Class,
-    y = Prop,
-    colour = Sex,
-    shape = Age
-  ),
-  size = 3
-  )
+df_prop |>
+  filter(Survived == "Yes") |>
+  ggplot(
+    mapping = aes(
+      x = Class,
+      y = Prop,
+      fill = Sex
+    )
+  ) +
+  geom_col(position = "dodge") +
+  facet_wrap(~ Age)
 ```
 
 **Observations**:

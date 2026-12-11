@@ -172,6 +172,13 @@ df_data %>%
   labs(x = NULL, y = "Arrest rate", fill = "Sex")
 ```
 
+```{r q5-sex}
+df_data %>%
+  filter(!is.na(arrest_made), !is.na(subject_sex)) %>%
+  group_by(subject_sex) %>%
+  summarize(n = n(), arrest_rate = mean(arrest_made))
+```
+
 ```{r q5-table}
 df_data %>%
   filter(!is.na(arrest_made), !is.na(subject_race)) %>%

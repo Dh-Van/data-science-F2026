@@ -194,25 +194,17 @@ your other visuals.
 
 ``` r
 df_long |>
-  ggplot(aes(antibiotic, mic, group = bacteria, color = gram)) +
-  geom_line(alpha = 0.7) +
+  mutate(bacteria = fct_reorder(bacteria, mic)) |>
+  ggplot(aes(mic, bacteria, color = gram)) +
   geom_point(size = 2) +
-  geom_hline(yintercept = 0.1, linetype = "dashed") +
-  geom_text_repel(
-    data = . %>% filter(antibiotic == "neomycin"),
-    mapping = aes(label = bacteria),
-    size = 3,
-    direction = "y",
-    nudge_x = 0.3,
-    hjust = 0,
-    segment.alpha = 0.3
-  ) +
-  scale_y_log10() +
-  expand_limits(x = 5) +
+  geom_vline(xintercept = 0.1, linetype = "dashed") +
+  scale_x_log10() +
+  facet_wrap(~ antibiotic) +
   theme_minimal() +
   labs(
-    x = NULL,
-    y = "MIC (log scale)",
+    title = "MIC of three antibiotics for 16 bacteria",
+    x = "MIC (log scale), dashed line is the 0.1 treatment cutoff",
+    y = NULL,
     color = "Gram stain"
   )
 ```
@@ -230,7 +222,7 @@ your other visuals.
 
 ``` r
 df_antibiotics |>
-  ggplot(aes(penicillin, streptomycin, color = gram)) +
+  ggplot(aes(penicillin, neomycin, color = gram)) +
   geom_point(size = 3) +
   geom_text_repel(aes(label = bacteria), size = 3, max.overlaps = 20) +
   geom_vline(xintercept = 0.1, linetype = "dashed") +
@@ -239,8 +231,10 @@ df_antibiotics |>
   scale_y_log10() +
   theme_minimal() +
   labs(
+    title = "Penicillin and neomycin doses for gram-positive and gram-negative bacteria",
+    subtitle = "Dashed lines mark the 0.1 MIC treatment cutoff",
     x = "Penicillin MIC (log scale)",
-    y = "Streptomycin MIC (log scale)",
+    y = "Neomycin MIC (log scale)",
     color = "Gram stain"
   )
 ```
@@ -390,13 +384,11 @@ and in 1984 *Streptococcus fecalis* was renamed *Enterococcus fecalis*
     14, 10. Streptococcus viridans is 0.005, 10, 40. All three have the
     same shape, tiny penicillin number and big numbers for the other two
     drugs.
-  - In visual 2 the Diplococcus line and the Streptococcus hemolyticus
-    line basically sit on top of each other the whole way across, and
-    viridans runs parallel just above them. Nothing else on that plot
-    does that. The background says genus is decided partly on resistance
-    to antibiotics, so if a bacterium reacts to all three drugs the same
-    way the Streptococcus do, that’s an argument it belongs in that
-    group.
+  - In visual 3 those three sit together in the top left corner, low on
+    penicillin and high on neomycin, away from everything else. The
+    background says genus is decided partly on resistance to
+    antibiotics, so a bacterium that responds to these drugs the way the
+    Streptococcus do is an argument for putting it in that group.
   - Streptococcus fecalis doesn’t match. It’s 1, 1, 0.1, a flat line in
     visual 2 while the other three shoot upward. So it was already the
     odd one out in its own genus before anyone renamed it, and the
@@ -409,18 +401,21 @@ and in 1984 *Streptococcus fecalis* was renamed *Enterococcus fecalis*
     all I can say from here.
 - Which of your visuals above (1 through 5) is **most effective** at
   helping to answer this question?
-  - Visual 2.
+  - Visual 3.
 - Why?
-  - I need to compare whole profiles here, not single numbers. In visual
-    2 each bacterium is a line across the three drugs, so two that act
-    the same end up as two lines sitting on top of each other. You just
-    see it.
-  - Visual 1 has the same information. The Diplococcus row even sits
-    right between viridans and hemolyticus because I sorted by
-    penicillin. But I have to check three dot positions across three
-    rows to catch it, which is slower and easy to miss.
-  - Visual 3 is a decent runner up, those three cluster in the top left
-    away from everything else. It drops neomycin though.
+  - I need to compare whole profiles here, not single numbers. Visual 3
+    puts two drugs on the axes, so bacteria that respond similarly to
+    both land in the same place. Diplococcus, hemolyticus and viridans
+    form a tight cluster in the top left that nothing else is near.
+  - I chose penicillin and neomycin for the axes because those two carry
+    the most information. Penicillin separates gram-positive from
+    gram-negative perfectly, and neomycin treats the most bacteria of
+    the three. Streptomycin is the weakest of the three drugs and the
+    one whose values distinguish bacteria least, so it is the one worth
+    dropping when only two axes are available.
+  - Visual 1 and visual 2 both contain the same information. But I have
+    to check three dot positions across three rows or three panels to
+    notice the match, which is slower and easy to miss.
   - Different visual than question 1, which I didn’t expect going in. I
     think it’s because question 1 was comparing groups and question 2
     was matching one thing against a group, and those need different

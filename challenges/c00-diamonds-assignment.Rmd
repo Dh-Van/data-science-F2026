@@ -58,11 +58,14 @@ In this first stage, you will explore the `diamonds` dataset and document your o
 
 ```{r q1-task}
 
-diamonds |> ggplot() + 
-  geom_point(mapping = aes(
-    x = carat,
-    y = price
-  ))
+diamonds |>
+  ggplot(
+    mapping = aes(
+      x = carat,
+      y = price
+    )
+  ) +
+  geom_point()
 ```
 
 **Observations**:
@@ -72,18 +75,24 @@ diamonds |> ggplot() +
 ### **q2** Create a visualization showing variables `carat`, `price`, and `cut` simultaneously. Experiment with which variable you assign to which aesthetic (`x`, `y`, etc.) to find an effective visual.
 
 ```{r q2-task}
-diamonds |> ggplot() + 
-  geom_point(mapping = aes(
-    x = carat,
-    y = price,
-    shape = cut
-  ))
+diamonds |>
+  ggplot(
+    mapping = aes(
+      x = carat,
+      y = price,
+      color = cut
+    )
+  ) +
+  geom_point(alpha = 0.2)
 ```
 
 **Observations**:
 
-- This is a graph of price v carat v cut of Diamonds. From just looking at the graph, we can once again tell that the price of a diamond and the carat weight of a diamond are generally positively correlated especially under 1 carat. From the new information given by the cut of the diamond, we get some additional information into what might be the confounding variable. Taking the example I used above, of the \~3 carat diamonds, we can see that most of the diamonds above \$12,500 range between Very Good and Ideal, whereas most of the diamonds below \$12,500 range between Good and Fair. This isn't without nuance, since some diamonds below that price point are a Premium cut, and some diamonds above that price point are only a Good cut. This points to the existence of yet another confounding variable. Another observation is that 4 out of the 5 diamonds above 4 carats all are pretty poor cuts, only ranging from Very Good to Fair and some lower carat diamonds (between 1 and 2 carats) that are an Ideal cut are just as, if not more expensive that the 4-5 carat diamonds. Both of these cases show that the cut of a diamond plays a pretty important role in the price, alongside the carat weight.
-
+- This is a graph of price against carat with cut shown by color. Price and carat still rise together, most tightly under 1 carat.
+- I cannot actually read a cut effect off this graph. At any given carat the colors are mixed together, and with 53,940 points the dense region is layered so I am mostly seeing whichever cut happens to be drawn on top. The earlier claim about diamonds above and below $12,500 splitting by cut is not something this plot supports.
+- Carat has a much larger influence on price than cut does. Fair and Good cuts appear well above $12,500 and Ideal cuts appear well below it, so cut alone does not separate the price range.
+- The cuts also differ a lot in how many diamonds they contain, so a sparse cut looks different from a common one for reasons that have nothing to do with price.
+- To say anything about cut I would need to hold carat fixed and compare within that slice, rather than reading the whole cloud at once.
 # Communication
 
 <!-- -------------------------------------------------- -->
