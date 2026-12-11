@@ -27,16 +27,16 @@ Conclusion and Remaining Questions
 
 # Introduction
 ## Background
-Every spring, the top college prospects go to the NFL Scouting Combine, where all 32 teams watch them run, jump, and lift before the draft. Teams have leaned on stopwatch drills like the 40-yard dash for decades, but the evidence that those drills predict NFL success is thin.
+Every year, the top college prospects go to the NFL Scouting Combine, where all 32 teams watch them run, jump, and lift before the draft. Teams have leaned on stopwatch drills like the 40-yard dash for decades, even though the evidence that those drills predict NFL success is thin (Kuzmits and Adams 2008).
 Our data comes from the NFL Big Data Bowl 2027 on Kaggle (Lopez et al. 2026).
-- **Who:** 510 players who entered the NFL from 2023 to 2025, from five position groups: wide receivers, tight ends, defensive backs, offensive linemen, and defensive linemen.
-- **What:** Combine results, two Next Gen Stats (NGS) draft scores, tracking from 6,310 Combine drill attempts (chips recording position and speed 10 times a second), and NFL career totals like games started.
-- **License:** CC BY-NC 4.0. The competition rules allow academic use but not redistribution, so our repository has our code and results but not the raw data. To reproduce our results you need to join the competition and download it yourself.
+- Who: 510 players who entered the NFL from 2023 to 2025, from five position groups: wide receivers, tight ends, defensive backs, offensive linemen, and defensive linemen.
+- What: Combine results, two Next Gen Stats (NGS) draft scores, tracking from 6,310 Combine drill attempts (chips recording position and speed 10 times a second), and NFL career totals like games started.
+- License: CC BY-NC 4.0. The competition rules allow academic use but not redistribution, so our repository has our code and results but not the raw data. To reproduce our results you need to join the competition and download it yourself.
 
 ## Question
 Teams judge prospects on two broad things: how athletic they are and how well they played in college.
 
-**Do NFL teams put too much weight on athleticism compared with college production?**
+Do NFL teams put too much weight on athleticism compared with college production?
 
 If they do, athletic players should get drafted earlier than they deserve and then play no more than anyone else picked in the same slot. So we ask which score, the NGS athleticism score or the NGS college production score, better predicts games started *once draft position is accounted for*.
 
@@ -52,24 +52,24 @@ We use six of the nine competition files.
 | player_play.csv | EDA data-quality checks only |
 | games.csv | EDA data-quality checks only |
 
-**Key terms**
-- **NGS scores.** Both run from about 50 to 99. Athleticism rates Combine and pro-day testing. College production rates a player's college stats, and it's our stand-in for football ability.
-- **Within position.** A fast lineman and a fast defensive back aren't comparable, so every ranking and z-score is computed within NFL position group. Thirty Combine defensive linemen now play outside linebacker, which gives us a 33-player linebacker group, plus 2 running backs and fullbacks.
-- **Draft slot.** The overall pick number. 127 players went undrafted.
-- **Games started per season.** Our outcome: regular-season starts divided by seasons in the league (3 for the 2023 class, 2 for 2024, 1 for 2025).
+Key terms
+- NGS scores. Both run from about 50 to 99. Athleticism rates Combine and pro-day testing. College production rates a player's college stats, and it's our stand-in for football ability.
+- Within position. A fast lineman and a fast defensive back aren't comparable, so every ranking and z-score is computed within NFL position group. Thirty Combine defensive linemen now play outside linebacker, which gives us a 33-player linebacker group, plus 2 running backs and fullbacks.
+- Draft slot. The overall pick number. 127 players went undrafted.
+- Games started per season. Our outcome: regular-season starts divided by seasons in the league (3 for the 2023 class, 2 for 2024, 1 for 2025).
 
 ## Sources of Uncertainty
-- **The source.** The data comes straight from the NFL, so we trust it more than scraped stats. The documentation is weaker. The data page says what each column is but not how it was measured, and Next Gen Stats doesn't publish the formulas behind its two scores. The page also has mistakes. It says the games file only has regular-season and playoff games (each season also has 49 preseason games), and it calls the Combine tracking optical when the NFL says players wore chips (National Football League 2026).
-- **Measurement errors.** Over a 40-yard dash, the tracking's distance column only adds up to a median of 36.7 yards while the x positions cover 40.4, so we don't use it. Top speed does match official 40 times closely (shown in the EDA), so the speed column looks fine.
-- **Missing data.** Players can skip any drill without a reason given. 86 of the 510 have no official 40 and 330 have no 3-cone. We use the NGS scores instead, which every player has except one, so missing drills don't touch our main result.
-- **Not a random sample.** The data page doesn't say how these 510 rookies were chosen. Everyone here made the NFL, so the range of talent is narrower than among all prospects, which tends to weaken relationships. The 2025 class also has only one season of games.
-- **Opportunity.** Teams may give high picks more chances, so games started reflect coaching decisions as well as ability. Controlling for draft slot handles part of this, not all of it.
-- **Our intervals.** Every estimate has a 95% bootstrap confidence interval (CI). We resample whole players 1,000 times, refit the model and every comparison each time, and take the 2.5% and 97.5% quantiles. Counts like the 510 players are exact. The intervals don't capture team strategy, opponents, or errors in how NGS builds its scores.
+- The source. The data comes straight from the NFL, so we trust it more than scraped stats. The documentation is weaker. The data page says what each column is but not how it was measured, and Next Gen Stats doesn't publish the formulas behind its two scores. The page also has mistakes. It says the games file only has regular-season and playoff games (each season also has 49 preseason games), and it calls the Combine tracking optical when the NFL says players wore chips (National Football League 2026).
+- Measurement errors. Over a 40-yard dash, the tracking's distance column only adds up to a median of 36.7 yards while the x positions cover 40.4, so we don't use it. Top speed does match official 40 times closely (shown in the EDA), so the speed column looks fine.
+- Missing data. Players can skip any drill without a reason given. 86 of the 510 have no official 40 and 330 have no 3-cone. We use the NGS scores instead, which every player has except one, so missing drills don't touch our main result.
+- Not a random sample. The data page doesn't say how these 510 rookies were chosen. Everyone here entered the NFL, so the range of talent is narrower than among all prospects, which tends to weaken relationships. The 2025 class also has only one season of games.
+- Opportunity. Teams may give high picks more chances, so games started reflect coaching decisions as well as ability. Controlling for draft slot handles part of this, not all of it.
+- Our intervals. Every estimate has a 95% bootstrap confidence interval (CI). We resample whole players 1,000 times, refit the model and every comparison each time, and take the 2.5% and 97.5% quantiles. Counts like the 510 players are exact. The intervals don't capture team strategy, opponents, or errors in how NGS builds its scores.
 
 # Importing Data and Libraries
-- **Setup cell.** Downloads the data with kagglehub, builds one row per player, and computes every estimate in the report. Its table lists each estimate with its 95% CI (`lo`, `hi`). `price_*` is how much more often top-third players go in rounds 1 to 3, `pay_prod` and `pay_ath` are the two gaps, and `delta` is Δ. The other rows are extra checks we explored in the project notebook.
-- **Theme cell.** Ports the course's `theme_common()` to matplotlib. Every graph uses it.
-- **EDA cell.** Loads the files used only for the data-quality checks.
+- Setup cell. Downloads the data with kagglehub, builds one row per player, and computes every estimate in the report. Its table lists each estimate with its 95% CI (`lo`, `hi`). `price_*` is how much more often top-third players go in rounds 1 to 3, `pay_prod` and `pay_ath` are the two gaps, and `delta` is Δ. The other rows are extra checks we explored in the project notebook.
+- Theme cell. Ports the course's `theme_common()` to matplotlib. Every graph uses it.
+- EDA cell. Loads the files used only for the data-quality checks.
 
 Our full exploratory work is in `nfl-big-bowl-2027.ipynb`, included in the repository as a supplement.
 
@@ -539,22 +539,22 @@ display(
     ## 0      418       -0.978 -0.982 -0.974
 
 
-- **The documentation problems are real.** The distance column adds up to a median of 36.7 yards over a 40-yard dash, and every season has 49 preseason games the data page never mentions.
-- **The tracking speed is trustworthy.** Top speed lines up almost perfectly with official 40 times across the 418 players who have both (correlation −0.98, 95% CI −0.98 to −0.97). It's negative because faster players have lower times. So the speed column works even though the distance column doesn't.
-- **Both scores use the whole scale.** Athleticism runs from 51 to 99 and production from 50 to 99, so neither score is bunched into a corner.
+- The documentation problems are real. The distance column adds up to a median of 36.7 yards over a 40-yard dash, and every season has 49 preseason games the data page never mentions.
+- The tracking speed is trustworthy. Top speed lines up almost perfectly with official 40 times across the 418 players who have both (correlation −0.98, 95% CI −0.98 to −0.97). It's negative because faster players have lower times. So the speed column works even though the distance column doesn't.
+- Both scores use the whole scale. Athleticism runs from 51 to 99 and production from 50 to 99, so neither score is bunched into a corner.
 - 13 players never show up in a game, and the latest real pick is 257.
 
 # Analysis
 ## Draft Slot and Playing Time
-Draft slot drives almost everything. First-round picks start about 12 games a season, while seventh-rounders and undrafted players start fewer than 1 (graph below). Teams also already draft both traits early. Top-third athletes based on the NGS Athleticism score are 29.9 percentage points more likely to go in rounds 1 to 3 than bottom-third athletes (95% CI 20.5 to 39.5), and for college production based on the NGS Production score it's 50.6 points (95% CI 42.8 to 58.6).
+Draft slot drives almost everything. First-round picks start about 12 games a season, while seventh-rounders and undrafted players start fewer than 1 (graph below). Teams also already draft both traits early. Top-third athletes based on the NGS athleticism score are 29.9 percentage points more likely to go in rounds 1 to 3 than bottom-third athletes (95% CI 20.5 to 39.5), and for college production based on the NGS college production score it's 50.6 points (95% CI 42.8 to 58.6).
 
 So comparing athletic and productive players head to head would mostly tell us where they were drafted. To understand more, we fit one linear model:
 
 `games started per season ~ log(pick) + undrafted + position group + draft class`
 
-- **log(pick)**, because going from pick 1 to pick 10 matters a lot more than going from 200 to 210.
-- **undrafted** gets its own term. We fill in their pick as 263, after the last real pick (257), and the separate term means that filler value doesn't change the predictions.
-- Each player's **residual** (actual minus predicted starts) is how many more games he started than his draft slot predicts. We call this **extra starts beyond draft slot**.
+- log(pick), because going from pick 1 to pick 10 matters a lot more than going from 200 to 210.
+- undrafted gets its own term. We fill in their pick as 263, after the last real pick (257), and the separate term means that filler value doesn't change the predictions.
+- Each player's residual (actual minus predicted starts) is how many more games he started than his draft slot predicts. We call this extra starts beyond draft slot.
 
 
 ```python
@@ -601,12 +601,12 @@ plt.show()
 
 
 ## College Production and Athleticism Beyond Draft Slot
-For each score, we split the players at each position into thirds and compare the average extra starts of the top third with the bottom third. That difference is the **gap**, and a positive gap means the trait pays off beyond draft slot. Our test is the difference between the two gaps:
+For each score, we split the players at each position into thirds and compare the average extra starts of the top third with the bottom third. That difference is the gap, and a positive gap means the trait pays off beyond draft slot. Our test is the difference between the two gaps:
 
-**Δ = production gap − athleticism gap**
+Δ = production gap − athleticism gap
 
 ### Is It Fair to Compare the Two Gaps?
-Before subtracting, we need to know the two gaps are the same kind of thing. Both are in the same units (extra starts per season) for the same 509 players. What's left is the scores. If the top third were much further from the bottom third on one score, that gap could look bigger for that reason alone. So we check that the thirds are equally spread on both scores, measured in standard deviations (SD) from the position average, also called z-scores.
+Before subtracting, we need to know the two gaps are the same kind of thing. Both are in the same units (extra starts per season) for the same 509 players. What's left is the scores. If the top third were much further from the bottom third on one score, that gap could look bigger for that reason alone. So we check that the thirds are similarly spread on both scores, measured in standard deviations (SD) from the position average, also called z-scores.
 
 
 ```python
@@ -646,8 +646,8 @@ plt.show()
     
 
 
-- The two rows look basically the same. On both scores, the bottom third sits about 1 SD below the position average and the top third about 1 SD above.
-- Each score puts the same 173 players in its bottom third and 167 in its top third.
+- The two rows look very similar. On both scores, the bottom third sits about 1 SD below the position average and the top third about 1 SD above.
+- Each score puts 173 players in its bottom third and 167 in its top third.
 
 To put a number on it, the next graph shows Δ = top-third average minus bottom-third average for each score.
 
@@ -719,9 +719,9 @@ print(
     ## Raw scores: production mean 67.5 (SD 8.3), athleticism mean 72.5 (SD 10.6)
 
 
-- **The bars are the same height.** Δ = 2.15 SD for production (95% CI 2.04 to 2.26) and 2.18 SD for athleticism (95% CI 2.07 to 2.29).
-- **The difference is −0.02 SD (95% CI −0.18 to +0.14).** For once, a CI that includes 0 is what we want. It means we can't find any difference in how strongly the two scores split players.
-- **Raw points wouldn't work.** Production averages 67.5 (SD 8.3) and athleticism 72.5 (SD 10.6), which is why we never subtract raw scores. Ranked within position, a top-versus-bottom gap means the same thing on both, so subtracting the two gaps compares apples to apples.
+- The bars are nearly the same height. Δ = 2.15 SD for production (95% CI 2.04 to 2.26) and 2.18 SD for athleticism (95% CI 2.07 to 2.29).
+- The difference is −0.02 SD (95% CI −0.18 to +0.14). For once, a CI that includes 0 is what we want. It means we can't find any difference in how strongly the two scores split players.
+- Raw points wouldn't work. Production averages 67.5 (SD 8.3) and athleticism 72.5 (SD 10.6), which is why we never subtract raw scores. Ranked within position, a top-versus-bottom gap means the same thing on both, so the two gaps can be fairly subtracted.
 
 
 ```python
@@ -774,7 +774,7 @@ ax.scatter(
     label="Bottom third",
 )
 ax.scatter(gaps["top"], y, s=110, color="black", zorder=3, label="Top third")
-ax.set_yticks(y, [f"{name}\n(gap = {gap:+.2f})" for name, gap in zip(gaps.index, gaps["gap"])])
+ax.set_yticks(y, [f"{name}\n(gap = {gap:+.2f})".replace("-", "−") for name, gap in zip(gaps.index, gaps["gap"])])
 ax.tick_params(axis="y", labelsize=14)
 ax.set_ylim(-0.6, 1.6)
 ax.set_xlim(-0.6, 0.4)
@@ -801,9 +801,9 @@ print(g.round(2).to_string(index=False))
 
 
 This is our main graph. The open circle is the bottom third, the filled circle is the top third, and the line between them is the gap.
-- **Production pays off.** Bottom-third producers start about 0.45 fewer games per season than their draft slot predicts, and top-third producers about 0.20 more. Gap = +0.65 (95% CI +0.04 to +1.23).
-- **Athleticism runs backwards.** Top-third athletes start about 0.29 fewer games than predicted and bottom-third athletes about 0.21 more. Gap = −0.50 (95% CI −1.20 to +0.17).
-- **We left CIs off the circles on purpose.** Three of the four include 0 and the two gaps' CIs overlap a bit, so this graph alone can't settle anything. What settles it is Δ = +0.65 − (−0.50) = +1.15, which we test next.
+- Production pays off. Bottom-third producers start about 0.45 fewer games per season than their draft slot predicts (95% CI −0.78 to −0.12) while top-third producers start about 0.20 more (95% CI −0.23 to +0.61). Gap = +0.65 (95% CI +0.04 to +1.23).
+- Athleticism runs backwards. Top-third athletes start about 0.29 fewer games than predicted (95% CI −0.73 to +0.15) while bottom-third athletes start about 0.21 more (95% CI −0.12 to +0.58). Gap = −0.50 (95% CI −1.20 to +0.17).
+- We left CIs off the circles to keep the graph readable. They are in the table under the graph and in the bullets above. Three of the four include 0 and the two gaps' CIs overlap a bit, so this graph alone can't settle anything. What settles it is Δ = +0.65 − (−0.50) = +1.15, which we test next.
 
 
 ```python
@@ -837,26 +837,26 @@ plt.show()
     
 
 
-- **Δ = +1.15 starts per season (95% CI +0.15 to +2.12).** The whole interval is above 0, so we accept the hypothesis that production is undervalued. Only 1.2% of resamples gave Δ ≤ 0.
-- **In plain terms,** moving from the bottom to the top third in college production is worth about one more start a season beyond draft slot than the same move in athleticism.
-- **Why test Δ directly?** The two gaps' CIs overlap, so comparing them side by side can't tell them apart. Each resample computes both gaps on the same players, so Δ gets its own interval, and that interval clears 0.
+- Δ = +1.15 starts per season (95% CI +0.15 to +2.12). The whole interval is above 0, so we reject the null hypothesis that both traits pay off equally once draft slot is known (Δ = 0). Only 1.2% of resamples gave Δ ≤ 0.
+- In plain terms, moving from the bottom to the top third in college production is worth about one more start a season beyond draft slot than the same move in athleticism.
+- Why test Δ directly? The two gaps' CIs overlap, so comparing them side by side can't tell them apart. Each resample computes both gaps on the same players, so Δ gets its own interval, and that interval clears 0.
 
 # Conclusion and Remaining Questions
 ## Conclusion
-**Yes. For these 509 rookies, teams put too much weight on athleticism compared with college production.**
+Yes. For these 509 rookies, teams put too much weight on athleticism compared with college production.
 - Teams already draft both traits early. Beyond draft slot, college production pays off and athleticism doesn't: Δ = +1.15 starts per season (95% CI +0.15 to +2.12).
-- The comparison is fair, since both scores split players equally (difference −0.02 SD, 95% CI −0.18 to +0.14).
+- The comparison is fair, since both scores split players about equally (difference −0.02 SD, 95% CI −0.18 to +0.14).
 
-**How sure are we? Moderately.**
+How sure are we? Moderately.
 - The effect is modest, and the lower end of the interval (+0.15) is close to 0.
 - It shows up between clearly productive and clearly unproductive players more than as a smooth trend. In our project notebook, every version that compared thirds held, but most versions that fit a straight line through all players didn't.
 - Nothing we tried narrowed the interval much, so we think the fix is more data. Each draft class adds 159 to 177 players, and adding the 2026 and 2027 classes would show whether Δ still clears 0.
-- This is observational data. College production also reflects a player's role, scheme, and teammates, and extra starts depend on what we put in the draft-slot model.
+- This is observational data. College production also reflects a player's role, team strategy, and teammates, and extra starts depend on what we put in the draft-slot model.
 
 ## Remaining Questions
-- **What is the athleticism score actually measuring?** NGS doesn't publish its formula. If we knew how much each test counts, we could see which parts teams overvalue.
-- **Do specific tracked movements matter more than one overall score?** Our project notebook pokes at this for linemen, but a real test would pick one tracking measure in advance and try it on a new draft class.
-- **Do productive players play better, or just more?** Games started depend partly on coaches. A per-play measure, like how often a defensive back allows a catch as the closest defender, would answer this.
+- What is the athleticism score actually measuring? NGS doesn't publish its formula. If we knew how much each test counts, we could see which parts teams overvalue.
+- Do specific tracked movements matter more than one overall score? Our project notebook pokes at this for linemen, but a real test would pick one tracking measure in advance and try it on a new draft class.
+- Do productive players play better, or just more? Games started depend partly on coaches. A per-play measure, like how often a defensive back allows a catch as the closest defender, would answer this.
 
 ## Project Planning
 We set out to test whether the NFL overweights athleticism using the player, Combine, and career files. Going in, we expected draft slot to drive almost everything, playing time to be noisy with lots of zeros, careers to have uneven lengths, and the sample not to be random. Our plan was a linear model with residuals and bootstrap CIs on differences. The figures we planned were draft slot against playing time, a check that the two scores are comparable, the two gaps, and the Δ test.
